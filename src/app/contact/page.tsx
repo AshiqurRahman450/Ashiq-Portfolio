@@ -36,7 +36,7 @@ const contactMethods = [
     {
         icon: MapPin,
         title: 'Location',
-        value: 'Chennai',
+        value: 'Chennai and Kumbakonam',
         href: null,
         color: 'blue'
     },

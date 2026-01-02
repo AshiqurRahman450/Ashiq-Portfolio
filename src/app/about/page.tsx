@@ -25,32 +25,32 @@ import { skills, experiences } from '@/data/projects';
 
 const timeline = [
     {
-        year: '2019',
+        year: '2021',
         title: 'Started as Web Developer',
         description: 'Began my journey with HTML, CSS, and JavaScript, quickly moving to React'
     },
     {
-        year: '2020',
+        year: '2022',
         title: 'Entered Mobile Development',
         description: 'Expanded skills to React Native, building cross-platform mobile applications'
     },
     {
-        year: '2021',
+        year: '2023',
         title: 'Full Stack Transition',
         description: 'Added Node.js and MongoDB to become a complete full-stack developer'
     },
     {
-        year: '2022',
+        year: '2024',
         title: 'First Play Store App',
         description: 'Published first Android app to Google Play Store - AAT Ride Booking'
     },
     {
-        year: '2023',
+        year: '2025',
         title: 'Freelance Success',
         description: 'Completed 30+ projects for clients worldwide with excellent reviews'
     },
     {
-        year: '2024',
+        year: '2026',
         title: 'Scaling Up',
         description: 'Taking on bigger projects with multi-vendor platforms and complex integrations'
     }
@@ -68,130 +68,27 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
     'Publishing': Smartphone,
 };
 
-// Profile Photo Component with Upload & Double-tap Edit
+// Simple Profile Photo Component
 function ProfilePhoto() {
-    const [profileImage, setProfileImage] = useState<string | null>(null);
-    const [showUploadButton, setShowUploadButton] = useState(true);
-    const [lastTapTime, setLastTapTime] = useState(0);
-    const fileInputRef = useRef<HTMLInputElement>(null);
-
-    // Load saved image from localStorage on mount
-    useEffect(() => {
-        const savedImage = localStorage.getItem('profileImage');
-        if (savedImage) {
-            setProfileImage(savedImage);
-            setShowUploadButton(false);
-        }
-    }, []);
-
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                const base64String = reader.result as string;
-                setProfileImage(base64String);
-                setShowUploadButton(false);
-                // Save to localStorage
-                localStorage.setItem('profileImage', base64String);
-            };
-            reader.readAsDataURL(file);
-        }
-    };
-
-    const handleUploadClick = () => {
-        fileInputRef.current?.click();
-    };
-
-    const handleDoubleTap = () => {
-        const now = Date.now();
-        const DOUBLE_TAP_DELAY = 300; // 300ms for double-tap detection
-
-        if (now - lastTapTime < DOUBLE_TAP_DELAY) {
-            // Double tap detected - show upload button
-            setShowUploadButton(true);
-        }
-        setLastTapTime(now);
-    };
-
     return (
         <div className="relative aspect-square max-w-md mx-auto">
             {/* Background Decoration */}
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-purple-500/20 rounded-3xl blur-2xl" />
 
             {/* Main Image Container */}
-            <div
-                className="relative glass rounded-3xl overflow-hidden p-4 cursor-pointer"
-                onClick={handleDoubleTap}
-                onDoubleClick={() => setShowUploadButton(true)}
-            >
-                <div className="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-500/10 to-purple-500/10 flex items-center justify-center relative">
-                    {profileImage ? (
-                        <>
-                            <Image
-                                src={profileImage}
-                                alt="Ashiqur Rahman"
-                                fill
-                                className="object-cover"
-                            />
-                            {/* Edit overlay on hover/double-tap */}
-                            <AnimatePresence>
-                                {showUploadButton && (
-                                    <motion.div
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        className="absolute inset-0 bg-black/50 flex items-center justify-center"
-                                    >
-                                        <motion.button
-                                            whileHover={{ scale: 1.05 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            onClick={handleUploadClick}
-                                            className="btn-primary flex items-center gap-2"
-                                        >
-                                            <Camera className="w-5 h-5" />
-                                            Change Photo
-                                        </motion.button>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </>
-                    ) : (
-                        <div className="text-center p-8">
-                            <div className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-emerald-500 to-purple-600 flex items-center justify-center">
-                                <span className="text-5xl font-bold text-white">AR</span>
-                            </div>
-                            {showUploadButton && (
-                                <motion.button
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    onClick={handleUploadClick}
-                                    className="btn-primary flex items-center gap-2 mx-auto mt-4"
-                                >
-                                    <Upload className="w-5 h-5" />
-                                    Upload Photo
-                                </motion.button>
-                            )}
-                            {!showUploadButton && (
-                                <p className="text-muted-foreground text-sm mt-4">
-                                    Double-tap to change photo
-                                </p>
-                            )}
-                        </div>
-                    )}
+            <div className="relative glass rounded-3xl overflow-hidden p-4">
+                <div className="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-500/10 to-purple-500/10 relative">
+                    <Image
+                        src="/profile1.png"
+                        alt="Ashiqur Rahman"
+                        fill
+                        className="object-cover"
+                        quality={100}
+                        priority
+                        unoptimized
+                    />
                 </div>
             </div>
-
-            {/* Hidden file input */}
-            <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleFileChange}
-                className="hidden"
-            />
 
             {/* Floating Stats */}
             <motion.div
@@ -200,7 +97,7 @@ function ProfilePhoto() {
                 transition={{ delay: 0.4 }}
                 className="absolute -bottom-6 -left-6 glass rounded-2xl p-4"
             >
-                <div className="text-2xl font-bold gradient-text">50+</div>
+                <div className="text-2xl font-bold gradient-text">40+</div>
                 <div className="text-sm text-muted-foreground">Projects</div>
             </motion.div>
 
@@ -213,17 +110,6 @@ function ProfilePhoto() {
                 <div className="text-2xl font-bold gradient-text">5+</div>
                 <div className="text-sm text-muted-foreground">Years Exp.</div>
             </motion.div>
-
-            {/* Hint text when image is uploaded */}
-            {profileImage && !showUploadButton && (
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-center text-xs text-muted-foreground mt-4"
-                >
-                    Double-tap image to edit
-                </motion.p>
-            )}
         </div>
     );
 }

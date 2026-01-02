@@ -146,7 +146,7 @@ export default function Footer() {
                                     <span className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center">
                                         <MapPin className="w-4 h-4" />
                                     </span>
-                                    Chennai, Tamil Nadu
+                                    Chennai and Kumbakonam, Tamil Nadu
                                 </li>
                             </ul>
                         </div>

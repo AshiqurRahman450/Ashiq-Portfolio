@@ -12,7 +12,7 @@ const floatingElements = [
 ];
 
 const stats = [
-    { value: '50+', label: 'Projects Completed' },
+    { value: '40+', label: 'Projects Completed' },
     { value: '30+', label: 'Happy Clients' },
     { value: '5+', label: 'Years Experience' },
     { value: '10+', label: 'Apps Published' },

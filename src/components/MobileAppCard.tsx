@@ -18,6 +18,7 @@ export default function MobileAppCard({ app, index = 0 }: MobileAppCardProps) {
     const [showModal, setShowModal] = useState(false);
     const [currentScreenshot, setCurrentScreenshot] = useState(0);
     const [isEditMode, setIsEditMode] = useState(false);
+    const [logoError, setLogoError] = useState(false);
 
     // Custom images from localStorage
     const [customLogo, setCustomLogo] = useState<string | null>(null);
@@ -182,18 +183,18 @@ export default function MobileAppCard({ app, index = 0 }: MobileAppCardProps) {
                                 className="relative w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-500/20 to-purple-500/20 flex items-center justify-center shrink-0"
                                 whileHover={{ scale: 1.05 }}
                             >
-                                <Image
-                                    src={displayLogo}
-                                    alt={app.name}
-                                    fill
-                                    className="object-cover"
-                                    onError={(e) => {
-                                        const target = e.target as HTMLImageElement;
-                                        target.style.display = 'none';
-                                    }}
-                                />
-                                {/* Fallback icon shows if image fails */}
-                                <FaMobileAlt className="w-8 h-8 text-emerald-500 absolute" />
+                                {!logoError && (
+                                    <Image
+                                        src={displayLogo}
+                                        alt={app.name}
+                                        fill
+                                        className="object-cover"
+                                        onError={() => setLogoError(true)}
+                                    />
+                                )}
+                                {logoError && (
+                                    <FaMobileAlt className="w-8 h-8 text-emerald-500" />
+                                )}
                             </motion.div>
 
                             {/* Logo Upload Button (Edit Mode) */}
@@ -301,17 +302,18 @@ export default function MobileAppCard({ app, index = 0 }: MobileAppCardProps) {
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 rounded-xl overflow-hidden bg-gradient-to-br from-emerald-500/20 to-purple-500/20 flex items-center justify-center relative">
-                                        <Image
-                                            src={displayLogo}
-                                            alt={app.name}
-                                            fill
-                                            className="object-cover"
-                                            onError={(e) => {
-                                                const target = e.target as HTMLImageElement;
-                                                target.style.display = 'none';
-                                            }}
-                                        />
-                                        <FaMobileAlt className="w-5 h-5 text-emerald-500 absolute" />
+                                        {!logoError && (
+                                            <Image
+                                                src={displayLogo}
+                                                alt={app.name}
+                                                fill
+                                                className="object-cover"
+                                                onError={() => setLogoError(true)}
+                                            />
+                                        )}
+                                        {logoError && (
+                                            <FaMobileAlt className="w-5 h-5 text-emerald-500" />
+                                        )}
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-base flex items-center gap-2">
