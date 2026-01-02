@@ -215,7 +215,7 @@ export default function WebsiteCard({ website, index = 0 }: WebsiteCardProps) {
                                     Featured
                                 </motion.span>
                             )}
-                            {website.category === 'admin' && (
+                            {website.hasAdminPanel && (
                                 <motion.span
                                     className="px-2 py-0.5 rounded-full text-xs font-medium bg-gradient-to-r from-purple-500/20 to-pink-500/20 text-purple-600 dark:text-purple-400 flex items-center gap-1"
                                     initial={{ scale: 0 }}
