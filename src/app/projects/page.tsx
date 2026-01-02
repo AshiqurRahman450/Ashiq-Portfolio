@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Smartphone, Globe, Filter, LayoutGrid, Sparkles } from 'lucide-react';
 import { mobileApps, websites } from '@/data/projects';
@@ -16,7 +16,7 @@ const filters = [
     { id: 'admin', label: 'Admin Panels', icon: Filter },
 ];
 
-export default function ProjectsPage() {
+function ProjectsContent() {
     const searchParams = useSearchParams();
     const initialFilter = searchParams.get('filter') || 'all';
     const [activeFilter, setActiveFilter] = useState(initialFilter);
@@ -136,7 +136,7 @@ export default function ProjectsPage() {
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.3, delay: index * 0.1 }}
                                     >
-                                        <MobileAppCard app={app} />
+                                        <MobileAppCard app={app} index={index} />
                                     </motion.div>
                                 ))}
                             </div>
@@ -173,7 +173,7 @@ export default function ProjectsPage() {
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ duration: 0.3, delay: index * 0.1 }}
                                     >
-                                        <WebsiteCard website={website} />
+                                        <WebsiteCard website={website} index={index} />
                                     </motion.div>
                                 ))}
                             </div>
@@ -228,5 +228,25 @@ export default function ProjectsPage() {
                 </div>
             </section>
         </div>
+    );
+}
+
+// Loading fallback for Suspense
+function ProjectsLoading() {
+    return (
+        <div className="min-h-screen pt-24 flex items-center justify-center">
+            <div className="text-center">
+                <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                <p className="text-muted-foreground">Loading projects...</p>
+            </div>
+        </div>
+    );
+}
+
+export default function ProjectsPage() {
+    return (
+        <Suspense fallback={<ProjectsLoading />}>
+            <ProjectsContent />
+        </Suspense>
     );
 }
